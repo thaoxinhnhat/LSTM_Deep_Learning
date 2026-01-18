@@ -1,0 +1,139 @@
+<html lang="vi"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnamese Query Auto-Complete | LSTM Deep Learning</title>
+    <meta name="description" content="Hệ thống tự động hoàn thiện câu truy vấn tiếng Việt sử dụng mô hình LSTM - TensorFlow.js">
+    <link rel="stylesheet" href="styles.css">
+<style id="antigravity-scroll-lock-style">
+  html:root body.antigravity-scroll-lock {
+    overflow: hidden !important;
+  }
+</style><style>
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+</style></head>
+<body class="">
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🇻🇳 Vietnamese Auto-Complete</h1>
+            <p>Hệ thống tự động hoàn thiện câu truy vấn sử dụng LSTM Deep Learning</p>
+        </header>
+
+        <!-- Configuration Card -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="icon">⚙️</span>
+                    Cấu hình mô hình
+                </h2>
+                <div id="statusBadge" class="status status-idle">
+                    <span class="status-dot"></span>
+                    <span>Chờ khởi tạo</span>
+                </div>
+            </div>
+            
+            <div class="config-grid">
+                <div class="config-item">
+                    <label class="config-label" for="epochsInput">Số Epochs</label>
+                    <input type="number" id="epochsInput" class="config-input" value="50" min="10" max="200">
+                </div>
+                <div class="config-item">
+                    <label class="config-label" for="lstmUnitsInput">LSTM Units</label>
+                    <input type="number" id="lstmUnitsInput" class="config-input" value="128" min="32" max="512">
+                </div>
+            </div>
+
+            <div class="training-controls">
+                <button id="trainBtn" class="btn btn-primary">
+                    <span>🚀</span>
+                    Bắt đầu huấn luyện
+                </button>
+                <button id="stopBtn" class="btn btn-danger" style="display: none;">
+                    <span>⏹️</span>
+                    Dừng lại
+                </button>
+                <button id="resetBtn" class="btn btn-secondary">
+                    <span>🔄</span>
+                    Khởi tạo lại
+                </button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-label">Tiến trình huấn luyện</span>
+                    <span id="progressValue" class="progress-value">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div id="epochValue" class="metric-value">0</div>
+                    <div class="metric-label">Epoch</div>
+                </div>
+                <div class="metric-item">
+                    <div id="lossValue" class="metric-value warning">-</div>
+                    <div class="metric-label">Loss</div>
+                </div>
+                <div class="metric-item">
+                    <div id="accuracyValue" class="metric-value success">-</div>
+                    <div class="metric-label">Accuracy</div>
+                </div>
+                <div class="metric-item">
+                    <div id="vocabValue" class="metric-value">0</div>
+                    <div class="metric-label">Từ vựng</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prediction Card -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="icon">✨</span>
+                    Dự đoán từ tiếp theo
+                </h2>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="text" id="queryInput" class="input-field" placeholder="Nhập câu truy vấn tiếng Việt..." autocomplete="off">
+            </div>
+
+            <div class="predictions-container">
+                <div class="predictions-label">Gợi ý từ tiếp theo</div>
+                <div id="predictionsList" class="predictions-list">
+                    <div class="no-predictions">Vui lòng huấn luyện mô hình trước khi dự đoán</div>
+                </div>
+            </div>
+
+            <div class="predictions-label" style="margin-top: 1.5rem;">Thử với các câu mẫu</div>
+            <div id="sampleQueries" class="sample-queries"></div>
+        </section>
+
+        <!-- Model Info Card -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title">
+                    <span class="icon">🧠</span>
+                    Kiến trúc mô hình
+                </h2>
+            </div>
+            <pre id="modelInfo" class="model-info">Đang tải thông tin mô hình...</pre>
+        </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+
+<div id="preact-border-shadow-host" popover="manual" style="border: none; padding: 0px; margin: 0px; inset: 0px; position: fixed; width: 100vw; height: 100vh; background: transparent; pointer-events: none;"></div></body></html>
